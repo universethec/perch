@@ -28,36 +28,34 @@ func save(_ w:Int,_ h:Int,_ file:String,_ draw:()->Void) {
     NSGraphicsContext.restoreGraphicsState()
     try! bitmap.representation(using:.png,properties:[:])!.write(to:URL(fileURLWithPath:file))
 }
-func bird(_ x:C,_ y:C,_ width:C) {
+// The top row and its circular indicator share the same centerline.
+func perchIcon(_ x:C,_ y:C,_ width:C) {
     let ctx=NSGraphicsContext.current!.cgContext
     ctx.saveGState()
+    defer { ctx.restoreGState() }
     ctx.translateBy(x:x,y:y)
-    ctx.scaleBy(x:width/100,y:width/100)
-    box(0,0,100,100,23,ink(0x171719))
-    let body=NSBezierPath()
-    body.move(to:NSPoint(x:19,y:37))
-    body.curve(to:NSPoint(x:21,y:35),controlPoint1:NSPoint(x:17,y:34),controlPoint2:NSPoint(x:19,y:34))
-    body.line(to:NSPoint(x:42,y:47))
-    body.curve(to:NSPoint(x:47,y:47),controlPoint1:NSPoint(x:44,y:48.2),controlPoint2:NSPoint(x:45,y:48.2))
-    body.line(to:NSPoint(x:63,y:34))
-    body.line(to:NSPoint(x:74,y:42))
-    body.line(to:NSPoint(x:67,y:57))
-    body.curve(to:NSPoint(x:34,y:60),controlPoint1:NSPoint(x:60,y:72),controlPoint2:NSPoint(x:44,y:73))
-    body.close()
-    white.setFill()
-    body.fill()
-    dot(68,34,11,amber)
-    box(18,72,64,4,2,white)
-    ctx.restoreGState()
+    ctx.scaleBy(x:width/128,y:width/128)
+    let tile = NSBezierPath(roundedRect:NSRect(x:1,y:1,width:126,height:126),xRadius:32,yRadius:32)
+    let gradient = NSGradient(starting:ink(0x34363d),ending:ink(0x101115))!
+    gradient.draw(in:tile,angle:71)
+    ink(0x494951).setStroke()
+    tile.lineWidth = 2
+    tile.stroke()
+    let top:C = 38
+    let gray = ink(0x9698a3)
+    box(26,top-4,49,8,4,gray)
+    dot(92,top,10,ink(0xffc16d))
+    box(26,59.5,76,9,4.5,ink(0xfff4e3))
+    box(26,86,61,8,4,gray)
 }
 for size in [16,32,128,256,512] {
     for scale in [1,2] {
         let n=size*scale
         let suffix=scale==2 ? "@2x" : ""
-        save(n,n,"build/Perch.iconset/icon_\(size)x\(size)\(suffix).png"){bird(C(n)*0.085,C(n)*0.085,C(n)*0.83)}
+        save(n,n,"build/Perch.iconset/icon_\(size)x\(size)\(suffix).png"){perchIcon(C(n)*0.085,C(n)*0.085,C(n)*0.83)}
     }
 }
-save(256,256,"assets/icon.png"){ bird(0,0,256) }
+save(1024,1024,"assets/icon.png"){ perchIcon(0,0,1024) }
 if !CommandLine.arguments.contains("--motion") { exit(0) }
 
 func tween(_ time:C,_ start:C,_ duration:C)->C{
@@ -83,7 +81,7 @@ func drawFrame(_ t:C) {
         path.close()
         ink(c).setFill();path.fill()
     }
-    bird(23,21,39)
+    perchIcon(23,21,39)
     text("Perch",72,26,23,white,.semibold)
     text("SIMULATION",831,30,13,white,.semibold)
     func editor(_ name:String,_ file:String,_ x:C,_ y:C,_ color:NSColor) {

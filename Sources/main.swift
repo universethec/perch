@@ -43,7 +43,19 @@ final class Perch: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var last: [AXUIElement] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        item.button?.image = NSImage(systemSymbolName:"bird.fill",accessibilityDescription:"Perch")
+        let icon = NSImage(size:NSSize(width:18,height:18),flipped:true) { _ in
+            NSColor.black.setFill()
+            for rect in [NSRect(x:1,y:3,width:10,height:2),
+                         NSRect(x:1,y:8,width:16,height:2),
+                         NSRect(x:1,y:13,width:13,height:2)] {
+                NSBezierPath(roundedRect:rect,xRadius:1,yRadius:1).fill()
+            }
+            NSBezierPath(ovalIn:NSRect(x:13,y:2,width:4,height:4)).fill()
+            return true
+        }
+        icon.isTemplate = true
+        icon.accessibilityDescription = "Perch"
+        item.button?.image = icon
         item.button?.toolTip = "Perch • Click for windows, right-click for options"
         item.button?.target = self
         item.button?.action = #selector(menuClick)

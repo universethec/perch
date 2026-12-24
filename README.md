@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/icon.png" width="84" alt="Perch bird"></p>
+<p align="center"><img src="assets/icon.png" width="84" alt="Perch icon"></p>
 
 <h1 align="center">Perch</h1>
 <p align="center">Move to the top of your Mac. Press a number. Switch VS Code windows.</p>
@@ -13,8 +13,8 @@
 
 1. Download the ZIP, extract it, and move Perch to Applications. The download is ad hoc signed and has not been notarized by Apple. macOS may block it. You can also build from the source below.
 2. Launch Perch. It lives in the menu bar. To use the switcher, give Perch Accessibility access in System Settings → Privacy & Security → Accessibility. This is a powerful permission. Only enable it for a copy you trust.
-3. Open a few windows in Visual Studio Code. Rest the pointer at the top center of the display or click the bird. Wait for the list before typing a number.
-4. Right-click the bird to try the sample activity panel, disable hover, open Accessibility settings or quit. Demo selections close the panel without switching windows.
+3. Open a few windows in Visual Studio Code. Rest the pointer at the top center of the display or click the Perch menu bar icon. Wait for the list before typing a number.
+4. Right-click the Perch menu bar icon to try the sample activity panel, disable hover, open Accessibility settings or quit. Demo selections close the panel without switching windows.
 
 | Control | Action |
 | --- | --- |
@@ -55,7 +55,7 @@ The smoke test displays sample rows, saves a local panel image and sends a test 
 
 ## Remove
 
-Quit Perch from the bird menu, remove the app and revoke its Accessibility access. No background service or login item is installed.
+Quit Perch from the Perch menu, remove the app and revoke its Accessibility access. No background service or login item is installed.
 
 ## License
 
