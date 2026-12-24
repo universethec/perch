@@ -1,0 +1,22 @@
+{
+  "name": "perch-windows",
+  "publisher": "universethec",
+  "displayName": "Perch Windows",
+  "description": "Local terminal activity for Perch on macOS.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  }
+}
